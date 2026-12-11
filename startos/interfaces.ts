@@ -40,6 +40,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   const mqttMulti = sdk.MultiHost.of(effects, 'mqtt-multi')
   const mqttMultiOrigin = await mqttMulti.bindPort(mqttPort, {
     protocol: null,
+    transport: 'tcp',
     preferredExternalPort: mqttPort,
     addSsl: {
       preferredExternalPort: mqttsPort,

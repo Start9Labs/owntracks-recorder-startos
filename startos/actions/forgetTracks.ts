@@ -34,7 +34,7 @@ async function listRecordedPairs(
     effects,
     { imageId: 'recorder' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: 'recorder',
       mountpoint: STORE_MOUNTPOINT,
       readonly: true,
@@ -139,7 +139,7 @@ export const forgetTracks = sdk.Action.withInput(
       effects,
       { imageId: 'recorder' },
       sdk.Mounts.of().mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: 'recorder',
         mountpoint: STORE_MOUNTPOINT,
         readonly: false,

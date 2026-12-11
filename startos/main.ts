@@ -27,7 +27,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'mosquitto' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: 'mosquitto',
       mountpoint: '/mosquitto/data',
       readonly: false,
@@ -42,7 +42,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'recorder' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: 'recorder',
       mountpoint: '/store',
       readonly: false,
